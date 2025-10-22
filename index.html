@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Car Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏎️ Interactive Car Dashboard</h1>
+            <p class="subtitle">Experience the thrill of driving</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Left side gauges -->
+            <div class="gauge-container">
+                <div class="gauge" id="rpmGauge">
+                    <svg viewBox="0 0 200 200">
+                        <path class="gauge-background" d="M 30 170 A 85 85 0 1 1 170 170" fill="none" stroke="#2a2a2a" stroke-width="20"/>
+                        <path class="gauge-progress" id="rpmProgress" d="M 30 170 A 85 85 0 0 1 30 170" fill="none" stroke="#ff4444" stroke-width="20" stroke-linecap="round"/>
+                        <circle cx="100" cy="100" r="60" fill="#1a1a1a"/>
+                        <text x="100" y="90" class="gauge-label">RPM</text>
+                        <text x="100" y="120" class="gauge-value" id="rpmValue">0</text>
+                        <text x="100" y="140" class="gauge-unit">x1000</text>
+                    </svg>
+                </div>
+
+                <div class="gauge small-gauge" id="tempGauge">
+                    <svg viewBox="0 0 120 120">
+                        <path class="gauge-background" d="M 20 100 A 50 50 0 1 1 100 100" fill="none" stroke="#2a2a2a" stroke-width="10"/>
+                        <path class="gauge-progress" id="tempProgress" d="M 20 100 A 50 50 0 0 1 20 100" fill="none" stroke="#44aaff" stroke-width="10" stroke-linecap="round"/>
+                        <text x="60" y="55" class="small-gauge-label">TEMP</text>
+                        <text x="60" y="75" class="small-gauge-value" id="tempValue">90</text>
+                        <text x="60" y="88" class="small-gauge-unit">°C</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Center speedometer -->
+            <div class="gauge-container center">
+                <div class="gauge main-gauge" id="speedGauge">
+                    <svg viewBox="0 0 300 300">
+                        <defs>
+                            <linearGradient id="speedGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00ff88;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#ffaa00;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ff0044;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path class="gauge-background" d="M 45 255 A 127.5 127.5 0 1 1 255 255" fill="none" stroke="#2a2a2a" stroke-width="30"/>
+                        <path class="gauge-progress" id="speedProgress" d="M 45 255 A 127.5 127.5 0 0 1 45 255" fill="none" stroke="url(#speedGradient)" stroke-width="30" stroke-linecap="round"/>
+                        <circle cx="150" cy="150" r="90" fill="#1a1a1a"/>
+                        <text x="150" y="130" class="main-gauge-label">SPEED</text>
+                        <text x="150" y="175" class="main-gauge-value" id="speedValue">0</text>
+                        <text x="150" y="200" class="gauge-unit">km/h</text>
+                    </svg>
+                    <div class="gear-indicator" id="gearIndicator">N</div>
+                </div>
+
+                <div class="info-display">
+                    <div class="info-item">
+                        <span class="info-label">ODO</span>
+                        <span class="info-value" id="odometer">00000.0</span>
+                        <span class="info-unit">km</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">TRIP</span>
+                        <span class="info-value" id="tripMeter">0.0</span>
+                        <span class="info-unit">km</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side gauges -->
+            <div class="gauge-container">
+                <div class="gauge" id="fuelGauge">
+                    <svg viewBox="0 0 200 200">
+                        <path class="gauge-background" d="M 30 170 A 85 85 0 1 1 170 170" fill="none" stroke="#2a2a2a" stroke-width="20"/>
+                        <path class="gauge-progress" id="fuelProgress" d="M 30 170 A 85 85 0 0 1 30 170" fill="none" stroke="#00ff88" stroke-width="20" stroke-linecap="round"/>
+                        <circle cx="100" cy="100" r="60" fill="#1a1a1a"/>
+                        <text x="100" y="90" class="gauge-label">FUEL</text>
+                        <text x="100" y="120" class="gauge-value" id="fuelValue">100</text>
+                        <text x="100" y="140" class="gauge-unit">%</text>
+                    </svg>
+                </div>
+
+                <div class="warning-lights">
+                    <div class="warning-light" id="engineLight">
+                        <span class="warning-icon">⚠️</span>
+                        <span class="warning-text">ENGINE</span>
+                    </div>
+                    <div class="warning-light" id="batteryLight">
+                        <span class="warning-icon">🔋</span>
+                        <span class="warning-text">BATTERY</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Turn signals -->
+        <div class="turn-signals">
+            <div class="turn-signal left" id="leftSignal">◀</div>
+            <div class="turn-signal right" id="rightSignal">▶</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn" id="leftTurnBtn">⬅️ Left</button>
+            <button class="control-btn accelerate" id="accelerateBtn">⬆️ Accelerate</button>
+            <button class="control-btn brake" id="brakeBtn">⬇️ Brake</button>
+            <button class="control-btn" id="rightTurnBtn">Right ➡️</button>
+        </div>
+
+        <div class="controls secondary">
+            <button class="control-btn small" id="gearUpBtn">Gear ⬆️</button>
+            <button class="control-btn small" id="gearDownBtn">Gear ⬇️</button>
+            <button class="control-btn small" id="hazardBtn">⚠️ Hazard</button>
+            <button class="control-btn small" id="resetTripBtn">Reset Trip</button>
+        </div>
+
+        <footer>
+            <p>Use the controls to drive! Press and hold Accelerate/Brake for best experience.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
