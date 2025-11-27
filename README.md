@@ -1,140 +1,224 @@
-# Interactive Car Dashboard
+# Mac Calculator Desktop App
 
-An immersive, browser-based car dashboard simulator with realistic gauges, controls, and animations. Experience the thrill of driving from your browser!
+A clean, functional calculator desktop application for macOS with a native Mac-style interface.
 
 ## Features
 
-### Realistic Gauges
-- **Speedometer**: Displays speed from 0-240 km/h with gradient color effects
-- **RPM Gauge**: Shows engine RPM (0-8k) with automatic calculations based on speed and gear
-- **Fuel Gauge**: Monitors fuel consumption (0-100%)
-- **Temperature Gauge**: Tracks engine temperature (60-120°C)
+### Beautiful Mac-Style Design
+- **Dark Theme**: Native macOS dark mode appearance
+- **SF Pro Display Font**: Uses Apple's San Francisco font family
+- **Hover Effects**: Interactive button feedback
+- **Centered Window**: Automatically centers on screen
 
-### Interactive Controls
-- **Accelerate**: Press and hold to increase speed
-- **Brake**: Press and hold to decrease speed
-- **Gear Shifting**: Manual gear control (Neutral, 1-6)
-- **Turn Signals**: Left and right turn indicators
-- **Hazard Lights**: Emergency flashers
-- **Trip Computer**: Odometer and trip meter
+### Calculator Functions
+- **Basic Operations**: Addition (+), Subtraction (−), Multiplication (×), Division (÷)
+- **Decimal Support**: Full decimal number support with proper formatting
+- **Percentage**: Quick percentage calculations
+- **Sign Toggle**: Switch between positive and negative numbers (±)
+- **Clear Function**: AC button to reset calculator
+- **Large Display**: Easy-to-read 48pt display
 
-### Advanced Features
-- Realistic physics simulation
-- Auto-shifting at high RPM
-- Fuel consumption based on speed
-- Engine temperature management
-- Warning lights (engine and low fuel)
-- Smooth animations and transitions
-- Keyboard controls support
-- Touch-friendly mobile interface
+### Keyboard Support
+- **Numbers**: 0-9 keys
+- **Operations**: +, -, *, / keys
+- **Decimal**: . (period) key
+- **Calculate**: Enter or = key
+- **Clear**: Escape key
+- **Delete**: Backspace key to remove last digit
 
-## How to Use
+## Requirements
 
-### Getting Started
-1. Open `index.html` in any modern web browser
-2. The dashboard will initialize automatically
-3. Start driving using the controls below!
+- **macOS**: 10.12 or later (works on all recent macOS versions)
+- **Python 3**: Built-in with macOS (Python 3.6+)
+- **Tkinter**: Included with Python on macOS
 
-### Controls
+## Installation
 
-#### Mouse/Touch Controls
-- **Accelerate Button**: Click/tap and hold to accelerate
-- **Brake Button**: Click/tap and hold to brake
-- **Left Turn**: Click to toggle left turn signal
-- **Right Turn**: Click to toggle right turn signal
-- **Gear Up**: Shift to higher gear
-- **Gear Down**: Shift to lower gear
-- **Hazard**: Toggle hazard lights
-- **Reset Trip**: Reset trip meter to zero
+No installation required! Python 3 and Tkinter come pre-installed on macOS.
 
-#### Keyboard Controls
-- **W** or **↑**: Accelerate
-- **S** or **↓**: Brake
-- **A** or **←**: Toggle left turn signal
-- **D** or **→**: Toggle right turn signal
-- **Q**: Shift gear down
-- **E**: Shift gear up
+## How to Run
 
-### Driving Tips
-1. Start in **Neutral (N)** - press Accelerate to automatically shift to 1st gear
-2. Watch the **RPM gauge** - shift up when it gets into the red zone (6.5k+)
-3. Each gear has a maximum speed: Gear 1: 40 km/h, Gear 2: 80 km/h, etc.
-4. Monitor the **temperature** - driving fast for too long will trigger the engine warning
-5. Keep an eye on **fuel** - you'll get a low fuel warning at 15%
-6. The **trip meter** tracks distance for your current journey
+### Method 1: Terminal
+1. Open Terminal
+2. Navigate to the project directory:
+   ```bash
+   cd /path/to/orrderapp
+   ```
+3. Run the calculator:
+   ```bash
+   python3 calculator.py
+   ```
 
-## Technical Details
+### Method 2: Make it Executable
+1. Make the file executable:
+   ```bash
+   chmod +x calculator.py
+   ```
+2. Run directly:
+   ```bash
+   ./calculator.py
+   ```
 
-### Technologies Used
-- **HTML5**: Structure and SVG graphics
-- **CSS3**: Animations, gradients, and responsive design
-- **Vanilla JavaScript**: Physics simulation and interactivity
+### Method 3: Double-Click (Optional)
+1. Right-click `calculator.py`
+2. Select "Open With" → "Python Launcher"
 
-### Physics Simulation
-- Real-time speed and RPM calculations
-- Gear-based acceleration and max speed
-- Natural deceleration and friction
-- Fuel consumption modeling
-- Engine temperature dynamics
+## Usage Guide
 
-### Browser Compatibility
-- Chrome/Edge (recommended)
-- Firefox
-- Safari
-- Opera
+### Basic Calculations
+1. Click numbers or use keyboard
+2. Click an operation (+, −, ×, ÷)
+3. Enter second number
+4. Press = or Enter to calculate
 
-### Performance
-- 60 FPS smooth animations
-- Optimized SVG rendering
-- Efficient physics calculations (20Hz update rate)
+### Example Calculations
+- **Addition**: `5 + 3 = 8`
+- **Subtraction**: `10 − 4 = 6`
+- **Multiplication**: `6 × 7 = 42`
+- **Division**: `20 ÷ 4 = 5`
+- **Percentage**: `50 % = 0.5`
+- **Negative**: `5 ± = -5`
+
+### Keyboard Shortcuts
+| Key | Function |
+|-----|----------|
+| 0-9 | Number input |
+| + | Addition |
+| - | Subtraction |
+| * | Multiplication |
+| / | Division |
+| . | Decimal point |
+| Enter/= | Calculate result |
+| Escape | Clear (AC) |
+| Backspace | Delete last digit |
+
+## Features in Detail
+
+### Smart Formatting
+- Automatically formats large numbers
+- Removes unnecessary trailing zeros
+- Displays integers without decimal points
+- Scientific notation for very large numbers (> 1 billion)
+
+### Error Handling
+- Division by zero protection
+- Invalid operation detection
+- Graceful error messages
+
+### Mac Integration
+- Native macOS window styling
+- Retina display support
+- Follows macOS design guidelines
+- Smooth, native animations
 
 ## Project Structure
 
 ```
 orrderapp/
-├── index.html      # Main HTML structure
-├── styles.css      # Styling and animations
-├── app.js          # Interactive logic and physics
-└── README.md       # Documentation
+├── calculator.py   # Main calculator application
+└── README.md       # This documentation
 ```
 
 ## Customization
 
-### Modify Maximum Speed
-Edit `app.js` line in `updateSpeedGauge()`:
-```javascript
-const maxSpeed = 240; // Change this value
+### Change Colors
+Edit the color values in `calculator.py`:
+```python
+# Background color
+self.root.configure(bg='#2c2c2c')
+
+# Button colors
+('#3a3a3a', '#ffffff')  # Number buttons (bg, fg)
+('#505050', '#ffffff')  # Function buttons
+('#ff9f0a', '#ffffff')  # Operation buttons
 ```
 
-### Adjust Fuel Consumption
-Edit `app.js` in `updatePhysics()`:
-```javascript
-this.fuel -= 0.001 * (1 + this.speed / 200); // Adjust multiplier
+### Change Font Size
+Modify the display font size:
+```python
+display_font = tkfont.Font(family='SF Pro Display', size=48)  # Change size here
 ```
 
-### Change Color Themes
-Edit `styles.css` to customize colors:
-```css
-/* Main gradient colors */
-background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+### Adjust Window Size
+The window size adapts automatically, but you can modify button padding:
+```python
+padx=20,  # Horizontal padding
+pady=20,  # Vertical padding
 ```
+
+## Creating a Mac App Bundle (Optional)
+
+To create a standalone .app bundle:
+
+1. Install py2app:
+   ```bash
+   pip3 install py2app
+   ```
+
+2. Create setup file:
+   ```bash
+   py2applet --make-setup calculator.py
+   ```
+
+3. Build the app:
+   ```bash
+   python3 setup.py py2app
+   ```
+
+4. Find your app in `dist/calculator.app`
+
+## Troubleshooting
+
+### "python3: command not found"
+Install Python 3 from [python.org](https://www.python.org/downloads/mac-osx/)
+
+### Font Not Found
+The app will fall back to system fonts if SF Pro Display is unavailable.
+
+### Window Not Appearing
+Make sure you're running on a system with a graphical interface (not over SSH).
+
+### Permission Denied
+Make the file executable:
+```bash
+chmod +x calculator.py
+```
+
+## Technical Details
+
+### Technologies Used
+- **Python 3**: Core programming language
+- **Tkinter**: GUI framework (included with Python)
+- **macOS Integration**: Native window styling and appearance
+
+### Performance
+- Instant response time
+- Minimal memory footprint (~10-15 MB)
+- No internet connection required
+- Runs entirely locally
+
+### Compatibility
+- macOS 10.12 Sierra or later
+- Both Intel and Apple Silicon Macs
+- Works on any Mac with Python 3
 
 ## Future Enhancements
-- Night/day mode toggle
-- Multiple car profiles
-- Sound effects
-- GPS/map integration
-- Performance statistics
-- Fuel refill functionality
-- Damage simulation
-- Weather effects
+
+Potential features for future versions:
+- Scientific calculator mode
+- History of calculations
+- Copy/paste support
+- Memory functions (M+, M-, MR, MC)
+- Keyboard indicator for current operation
+- Themes (light/dark mode toggle)
+- Multiple calculator skins
 
 ## License
 MIT License - Feel free to use and modify!
 
 ## Credits
-Created with passion for automotive enthusiasts and developers alike.
+Created as a native macOS calculator application with Python and Tkinter.
 
 ---
 
-**Happy Driving!**
+**Enjoy calculating!** 🧮
