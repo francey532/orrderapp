@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totally Legit Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .calculator {
+            background: #2d2d2d;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .calculator h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .display {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .display .expression {
+            color: #888;
+            font-size: 1rem;
+            min-height: 24px;
+            word-wrap: break-word;
+        }
+
+        .display .result {
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: bold;
+            min-height: 50px;
+            word-wrap: break-word;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .number {
+            background: #505050;
+            color: #fff;
+        }
+
+        .number:hover {
+            background: #606060;
+        }
+
+        .operator {
+            background: #ff9500;
+            color: #fff;
+        }
+
+        .operator:hover {
+            background: #ffaa33;
+        }
+
+        .function {
+            background: #a5a5a5;
+            color: #000;
+        }
+
+        .function:hover {
+            background: #b5b5b5;
+        }
+
+        .equals {
+            background: #4cd964;
+            color: #fff;
+        }
+
+        .equals:hover {
+            background: #5ce974;
+        }
+
+        .zero {
+            grid-column: span 2;
+        }
+
+        .disclaimer {
+            color: #fff;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.7rem;
+            opacity: 0.5;
+        }
+
+        .surprise {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Totally Legit Calculator</h1>
+        <div class="display">
+            <div class="expression" id="expression"></div>
+            <div class="result" id="result">0</div>
+        </div>
+        <div class="buttons">
+            <button class="function" onclick="clearAll()">AC</button>
+            <button class="function" onclick="toggleSign()">+/-</button>
+            <button class="function" onclick="percentage()">%</button>
+            <button class="operator" onclick="appendOperator('/')">÷</button>
+
+            <button class="number" onclick="appendNumber('7')">7</button>
+            <button class="number" onclick="appendNumber('8')">8</button>
+            <button class="number" onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+
+            <button class="number" onclick="appendNumber('4')">4</button>
+            <button class="number" onclick="appendNumber('5')">5</button>
+            <button class="number" onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('-')">−</button>
+
+            <button class="number" onclick="appendNumber('1')">1</button>
+            <button class="number" onclick="appendNumber('2')">2</button>
+            <button class="number" onclick="appendNumber('3')">3</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+
+            <button class="number zero" onclick="appendNumber('0')">0</button>
+            <button class="number" onclick="appendDecimal()">.</button>
+            <button class="equals" onclick="calculate()">=</button>
+        </div>
+        <div class="disclaimer">* Results may vary from reality</div>
+    </div>
+
+    <script>
+        let currentExpression = '';
+        let displayValue = '0';
+        let lastResult = null;
+
+        const expressionEl = document.getElementById('expression');
+        const resultEl = document.getElementById('result');
+
+        function updateDisplay() {
+            expressionEl.textContent = currentExpression;
+            resultEl.textContent = displayValue;
+        }
+
+        function appendNumber(num) {
+            if (displayValue === '0' || lastResult !== null) {
+                displayValue = num;
+                lastResult = null;
+            } else {
+                displayValue += num;
+            }
+            updateDisplay();
+        }
+
+        function appendDecimal() {
+            if (!displayValue.includes('.')) {
+                displayValue += '.';
+                updateDisplay();
+            }
+        }
+
+        function appendOperator(op) {
+            currentExpression = displayValue + ' ' + op + ' ';
+            displayValue = '0';
+            updateDisplay();
+        }
+
+        function clearAll() {
+            currentExpression = '';
+            displayValue = '0';
+            lastResult = null;
+            updateDisplay();
+        }
+
+        function toggleSign() {
+            displayValue = (parseFloat(displayValue) * -1).toString();
+            updateDisplay();
+        }
+
+        function percentage() {
+            displayValue = (parseFloat(displayValue) / 100).toString();
+            updateDisplay();
+        }
+
+        // The fun part - fake calculations!
+        function calculate() {
+            if (!currentExpression) return;
+
+            const parts = currentExpression.trim().split(' ');
+            const num1 = parseFloat(parts[0]);
+            const operator = parts[1];
+            const num2 = parseFloat(displayValue);
+
+            let fakeResult;
+            const realResult = eval(`${num1} ${operator} ${num2}`);
+
+            // Array of fake calculation methods
+            const fakeMethods = [
+                // Off by a random amount
+                () => realResult + Math.floor(Math.random() * 10) - 5,
+                // Multiply instead of add
+                () => operator === '+' ? num1 * num2 : realResult + 1,
+                // Always add 42 (the answer to everything)
+                () => realResult + 42,
+                // Reverse the digits
+                () => {
+                    const str = Math.abs(Math.round(realResult)).toString().split('').reverse().join('');
+                    return realResult < 0 ? -parseInt(str) : parseInt(str);
+                },
+                // Return a completely random number
+                () => Math.floor(Math.random() * 1000),
+                // Double the result
+                () => realResult * 2,
+                // Return the current hour
+                () => new Date().getHours(),
+                // Swap the numbers
+                () => eval(`${num2} ${operator} ${num1}`),
+                // Return one of the operands
+                () => Math.random() > 0.5 ? num1 : num2,
+                // Return Pi for no reason
+                () => Math.PI.toFixed(4),
+                // Return 404 (not found)
+                () => 404,
+                // Make it slightly wrong
+                () => realResult + 0.1,
+                // Return the year
+                () => new Date().getFullYear(),
+                // Return "Nice" if result is 69
+                () => realResult === 69 ? "Nice" : realResult - 1,
+                // Return infinity for division by small numbers
+                () => num2 < 5 && operator === '/' ? "∞-ish" : realResult + 3,
+            ];
+
+            // Special cases
+            if (num1 === 1 && num2 === 1 && operator === '+') {
+                fakeResult = 3; // 1 + 1 = 3 obviously
+            } else if (num1 === 2 && num2 === 2 && operator === '+') {
+                fakeResult = 5; // Close enough
+            } else if (operator === '*' && (num1 === 0 || num2 === 0)) {
+                fakeResult = Math.floor(Math.random() * 10); // 0 * anything = random
+            } else if (operator === '/' && num2 === 0) {
+                fakeResult = "Yes"; // Division by zero = Yes
+            } else if (num1 === 9 && num2 === 10 && operator === '+') {
+                fakeResult = 21; // Classic meme
+            } else {
+                // Pick a random fake method
+                const randomMethod = fakeMethods[Math.floor(Math.random() * fakeMethods.length)];
+                fakeResult = randomMethod();
+            }
+
+            // Add shake animation for dramatic effect
+            resultEl.classList.add('surprise');
+            setTimeout(() => resultEl.classList.remove('surprise'), 500);
+
+            currentExpression = `${num1} ${operator === '*' ? '×' : operator === '/' ? '÷' : operator} ${num2} =`;
+            displayValue = fakeResult.toString();
+            lastResult = fakeResult;
+            updateDisplay();
+        }
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+
+            if (konamiCode.join(',') === konamiSequence.join(',')) {
+                displayValue = "You Win!";
+                document.body.style.background = 'linear-gradient(135deg, #ff0000 0%, #00ff00 50%, #0000ff 100%)';
+                updateDisplay();
+            }
+        });
+    </script>
+</body>
+</html>
