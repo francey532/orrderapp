@@ -1,140 +1,194 @@
-# Interactive Car Dashboard
+# Care Home Hairdresser Booking App
 
-An immersive, browser-based car dashboard simulator with realistic gauges, controls, and animations. Experience the thrill of driving from your browser!
+A simple, secure booking system for managing hairdresser appointments at a care home. Built for internal staff use on iPhone and desktop.
+
+---
 
 ## Features
 
-### Realistic Gauges
-- **Speedometer**: Displays speed from 0-240 km/h with gradient color effects
-- **RPM Gauge**: Shows engine RPM (0-8k) with automatic calculations based on speed and gear
-- **Fuel Gauge**: Monitors fuel consumption (0-100%)
-- **Temperature Gauge**: Tracks engine temperature (60-120°C)
+- **Dashboard** — next visit date, booking summary, quick actions
+- **Book appointments** — select resident, date, available time slot, duration, service type
+- **Schedule view** — scrollable day picker, full day view with blocked times and booking status
+- **Resident management** — add, edit, archive residents with privacy-friendly display names
+- **Settings** — configure visiting day, hours, slot durations, breaks, and privacy mode
+- **Privacy mode** — toggle between display name (e.g. *Margaret W*) and full name
+- **Conflict prevention** — overlapping bookings are blocked automatically
+- **PWA** — installable to iPhone home screen (Add to Home Screen in Safari)
+- **Responsive** — works on iPhone, tablet, and desktop
 
-### Interactive Controls
-- **Accelerate**: Press and hold to increase speed
-- **Brake**: Press and hold to decrease speed
-- **Gear Shifting**: Manual gear control (Neutral, 1-6)
-- **Turn Signals**: Left and right turn indicators
-- **Hazard Lights**: Emergency flashers
-- **Trip Computer**: Odometer and trip meter
+---
 
-### Advanced Features
-- Realistic physics simulation
-- Auto-shifting at high RPM
-- Fuel consumption based on speed
-- Engine temperature management
-- Warning lights (engine and low fuel)
-- Smooth animations and transitions
-- Keyboard controls support
-- Touch-friendly mobile interface
+## Tech Stack
 
-## How to Use
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 14 (App Router) |
+| UI | React 18 + Tailwind CSS |
+| Database + Auth | Supabase |
+| Language | TypeScript |
 
-### Getting Started
-1. Open `index.html` in any modern web browser
-2. The dashboard will initialize automatically
-3. Start driving using the controls below!
+---
 
-### Controls
+## Quick Start
 
-#### Mouse/Touch Controls
-- **Accelerate Button**: Click/tap and hold to accelerate
-- **Brake Button**: Click/tap and hold to brake
-- **Left Turn**: Click to toggle left turn signal
-- **Right Turn**: Click to toggle right turn signal
-- **Gear Up**: Shift to higher gear
-- **Gear Down**: Shift to lower gear
-- **Hazard**: Toggle hazard lights
-- **Reset Trip**: Reset trip meter to zero
+### 1. Prerequisites
 
-#### Keyboard Controls
-- **W** or **↑**: Accelerate
-- **S** or **↓**: Brake
-- **A** or **←**: Toggle left turn signal
-- **D** or **→**: Toggle right turn signal
-- **Q**: Shift gear down
-- **E**: Shift gear up
+- Node.js 18+
+- A [Supabase](https://supabase.com) project (free tier is fine)
 
-### Driving Tips
-1. Start in **Neutral (N)** - press Accelerate to automatically shift to 1st gear
-2. Watch the **RPM gauge** - shift up when it gets into the red zone (6.5k+)
-3. Each gear has a maximum speed: Gear 1: 40 km/h, Gear 2: 80 km/h, etc.
-4. Monitor the **temperature** - driving fast for too long will trigger the engine warning
-5. Keep an eye on **fuel** - you'll get a low fuel warning at 15%
-6. The **trip meter** tracks distance for your current journey
+### 2. Set up Supabase
 
-## Technical Details
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Go to **SQL Editor** in the Supabase dashboard
+3. Run `supabase/schema.sql` to create tables and policies
+4. Run `supabase/seed.sql` to add sample residents and bookings
+5. Go to **Authentication → Users** and create two users (the two staff members)
 
-### Technologies Used
-- **HTML5**: Structure and SVG graphics
-- **CSS3**: Animations, gradients, and responsive design
-- **Vanilla JavaScript**: Physics simulation and interactivity
+### 3. Clone and configure
 
-### Physics Simulation
-- Real-time speed and RPM calculations
-- Gear-based acceleration and max speed
-- Natural deceleration and friction
-- Fuel consumption modeling
-- Engine temperature dynamics
+```bash
+git clone <repo-url>
+cd orrderapp
+cp .env.local.example .env.local
+```
 
-### Browser Compatibility
-- Chrome/Edge (recommended)
-- Firefox
-- Safari
-- Opera
+Edit `.env.local`:
 
-### Performance
-- 60 FPS smooth animations
-- Optimized SVG rendering
-- Efficient physics calculations (20Hz update rate)
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+Find these values in your Supabase project: **Settings → API**.
+
+### 4. Install and run
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) and sign in with one of the user accounts you created.
+
+---
+
+## Environment Variables
+
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon (public) key |
+
+Both values are found in **Supabase → Project Settings → API**.
+
+These are the only two variables needed. Do not use service role keys in this app.
+
+---
+
+## Deployment
+
+### Vercel (recommended)
+
+```bash
+npm install -g vercel
+vercel
+```
+
+Add the two environment variables when prompted. Vercel auto-deploys on push.
+
+### Other platforms
+
+Any platform that supports Next.js works (Netlify, Railway, Render, etc.). Set the two environment variables and run:
+
+```bash
+npm run build
+npm start
+```
+
+---
+
+## Database Schema
+
+Tables created by `supabase/schema.sql`:
+
+| Table | Purpose |
+|-------|---------|
+| `residents` | Resident records with full name, display name, room, notes |
+| `bookings` | Appointment bookings with date, time, duration, service, status |
+| `blocked_times` | Recurring or one-off breaks (lunch, etc.) |
+| `app_settings` | Single-row config: visiting day, hours, durations, privacy mode |
+
+All tables use Row Level Security — only authenticated users can read or write.
+
+---
+
+## App Icons (PWA)
+
+For the best iPhone home screen experience, add proper PNG icons to `public/icons/`:
+
+```
+icon-32.png    (32x32)
+icon-180.png   (180x180, Apple Touch Icon)
+icon-192.png   (192x192)
+icon-512.png   (512x512)
+```
+
+A source SVG is provided at `public/icons/icon.svg`. See `public/icons/README.md` for instructions.
+
+---
 
 ## Project Structure
 
 ```
-orrderapp/
-├── index.html      # Main HTML structure
-├── styles.css      # Styling and animations
-├── app.js          # Interactive logic and physics
-└── README.md       # Documentation
+src/
+├── app/
+│   ├── (app)/           # Authenticated app pages
+│   │   ├── page.tsx     # Dashboard
+│   │   ├── schedule/    # Schedule view
+│   │   ├── residents/   # Resident list + detail
+│   │   ├── bookings/    # New booking form
+│   │   └── settings/    # App settings
+│   ├── login/           # Login page
+│   └── layout.tsx       # Root layout
+├── components/
+│   ├── bookings/        # BookingCard, BookingForm, TimeSlotPicker
+│   ├── layout/          # AppShell (side nav + bottom nav)
+│   ├── residents/       # ResidentCard, ResidentForm
+│   └── ui/              # Modal, Toast, ConfirmDialog, etc.
+├── hooks/               # useBookings, useResidents, useSettings, etc.
+├── lib/                 # Supabase clients, utility functions
+├── middleware.ts         # Auth redirect middleware
+└── types/               # TypeScript type definitions
+supabase/
+├── schema.sql           # Database schema + RLS policies
+└── seed.sql             # Sample data
 ```
-
-## Customization
-
-### Modify Maximum Speed
-Edit `app.js` line in `updateSpeedGauge()`:
-```javascript
-const maxSpeed = 240; // Change this value
-```
-
-### Adjust Fuel Consumption
-Edit `app.js` in `updatePhysics()`:
-```javascript
-this.fuel -= 0.001 * (1 + this.speed / 200); // Adjust multiplier
-```
-
-### Change Color Themes
-Edit `styles.css` to customize colors:
-```css
-/* Main gradient colors */
-background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
-```
-
-## Future Enhancements
-- Night/day mode toggle
-- Multiple car profiles
-- Sound effects
-- GPS/map integration
-- Performance statistics
-- Fuel refill functionality
-- Damage simulation
-- Weather effects
-
-## License
-MIT License - Feel free to use and modify!
-
-## Credits
-Created with passion for automotive enthusiasts and developers alike.
 
 ---
 
-**Happy Driving!**
+## Usage Notes
+
+### Adding staff users
+
+Only create users through **Supabase → Authentication → Users**. There is no self-registration — all access is controlled by Supabase Auth.
+
+### Privacy mode
+
+- **Display name** (default): shows `Margaret W` on all bookings and lists
+- **Full name**: shows `Margaret Wilson` — change in Settings when needed
+
+The full name is always stored securely in Supabase and visible on the resident detail page regardless of display mode.
+
+### Booking rules
+
+- Only the configured weekly visiting day appears in the date picker
+- Time slots are shown based on the configured start/finish times
+- Overlapping bookings are blocked — the form will not allow a slot that conflicts with an existing booking
+- Blocked times (e.g. lunch) are shown in amber and are unselectable
+
+### iPhone home screen
+
+1. Open the app in Safari
+2. Tap the Share button
+3. Tap **Add to Home Screen**
+4. The app opens full-screen without the Safari toolbar
