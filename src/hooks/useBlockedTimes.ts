@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase'
+import { IS_DEMO, MOCK_BLOCKED } from '@/lib/mock-data'
 import type { BlockedTime } from '@/types'
 
 export function useBlockedTimes() {
@@ -10,6 +11,7 @@ export function useBlockedTimes() {
   const supabase = createClient()
 
   async function load() {
+    if (IS_DEMO) { setBlockedTimes(MOCK_BLOCKED); setLoading(false); return }
     const { data } = await supabase
       .from('blocked_times')
       .select('*')

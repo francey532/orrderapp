@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase'
+import { IS_DEMO, MOCK_SETTINGS } from '@/lib/mock-data'
 import type { AppSettings } from '@/types'
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -20,6 +21,7 @@ export function useSettings() {
   const supabase = createClient()
 
   async function load() {
+    if (IS_DEMO) { setSettings(MOCK_SETTINGS); setLoading(false); return }
     const { data } = await supabase
       .from('app_settings')
       .select('*')

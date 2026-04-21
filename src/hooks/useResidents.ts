@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase'
+import { IS_DEMO, MOCK_RESIDENTS } from '@/lib/mock-data'
 import type { Resident } from '@/types'
 
 export function useResidents(includeInactive = false) {
@@ -12,6 +13,7 @@ export function useResidents(includeInactive = false) {
 
   async function load() {
     setLoading(true)
+    if (IS_DEMO) { setResidents(MOCK_RESIDENTS.filter(r => includeInactive || r.is_active)); setLoading(false); return }
     let q = supabase.from('residents').select('*').order('full_name')
     if (!includeInactive) q = q.eq('is_active', true)
     const { data, error: err } = await q

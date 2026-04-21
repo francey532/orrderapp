@@ -23,6 +23,9 @@ export async function middleware(request: NextRequest) {
     }
   )
 
+  // DEMO_MODE: skip auth for screenshots
+  if (process.env.DEMO_MODE === 'true') return supabaseResponse
+
   const { data: { user } } = await supabase.auth.getUser()
 
   const isLoginPage = request.nextUrl.pathname === '/login'

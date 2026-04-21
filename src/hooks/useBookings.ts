@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase'
+import { IS_DEMO, MOCK_BOOKINGS } from '@/lib/mock-data'
 import type { Booking } from '@/types'
 
 export function useBookings(date?: string) {
@@ -12,6 +13,12 @@ export function useBookings(date?: string) {
 
   async function load(targetDate?: string) {
     setLoading(true)
+    if (IS_DEMO) {
+      const filtered = targetDate ? MOCK_BOOKINGS.filter(b => b.booking_date === targetDate) : MOCK_BOOKINGS
+      setBookings(filtered)
+      setLoading(false)
+      return
+    }
     let q = supabase
       .from('bookings')
       .select('*, resident:residents(*)')
